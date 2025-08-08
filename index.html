@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login + Sales Tracker</title>
+  <style>
+    :root {
+      --bg-color: #f0f9f4;
+      --text-color: #000;
+      --box-color: #fff;
+      --primary-color: #4caf50;
+      --hover-color: #388e3c;
+    }
+    body.dark {
+      --bg-color: #1e1e1e;
+      --text-color: #f0f0f0;
+      --box-color: #2a2a2a;
+    }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      margin: 0;
+      padding: 20px;
+      transition: 0.3s;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: var(--box-color);
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    }
+    h1, h2, h3 {
+      text-align: center;
+      color: var(--primary-color);
+    }
+    form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      justify-content: center;
+    }
+    input, button {
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+    }
+    button {
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: var(--hover-color);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 15px;
+    }
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+      text-align: center;
+    }
+    tr:hover {
+      background-color: rgba(0,0,0,0.05);
+    }
+    .action-btn {
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      margin: 0 2px;
+    }
+    .update-btn {
+      background-color: #42a5f5;
+      color: white;
+    }
+    .delete-btn {
+      background-color: #ef5350;
+      color: white;
+    }
+    .top-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .toggle {
+      margin-left: auto;
+    }
+    .hidden {
+      display: none;
+    }
+    footer {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.9rem;
+      color: gray;
+    }
+
+    .calculator-container {
+      max-width: 320px;
+      margin: 20px auto;
+    }
+    .calculator {
+      background-color: var(--box-color);
+      padding: 15px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .calculator input {
+      width: 100%;
+      font-size: 1.5rem;
+      padding: 10px;
+      margin-bottom: 10px;
+      text-align: right;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    .calc-buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .calc-buttons button {
+      padding: 15px;
+      font-size: 1.1rem;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      background-color: var(--primary-color);
+      color: white;
+      transition: 0.2s;
+    }
+    .calc-buttons button:hover {
+      background-color: var(--hover-color);
+    }
+    .calc-result {
+      text-align: right;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="loginSection">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <input type="text" id="username" placeholder="Username" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+    </form>
+    <button id="createAccountBtn">Create Account</button>
+    <p style="text-align:center; color: red;" id="loginError"></p>
+  </div>
+
+  <div class="container hidden" id="createAccountSection">
+    <h2>Create Account</h2>
+    <form id="createAccountForm">
+      <input type="text" id="newUsername" placeholder="Username" required>
+      <input type="password" id="newPassword" placeholder="Password" required>
+      <button type="submit">Create Account</button>
+    </form>
+    <p style="text-align:center; color: red;" id="accountError"></p>
+  </div>
+
+  <div class="container hidden" id="trackerSection">
+    <div class="top-buttons">
+      <button onclick="logout()">🚪 Logout</button>
+      <button class="toggle" onclick="toggleDarkMode()">🌗 Toggle Dark Mode</button>
+    </div>
+    <h1>Sales Management</h1>
+
+    <div class="calculator-container">
+      <h3>Calculator</h3>
+      <div class="calculator">
+        <input type="text" id="calcInput" readonly />
+        <div class="calc-buttons">
+          <button onclick="appendCalc('7')">7</button>
+          <button onclick="appendCalc('8')">8</button>
+          <button onclick="appendCalc('9')">9</button>
+          <button onclick="appendCalc('/')">÷</button>
+          <button onclick="appendCalc('4')">4</button>
+          <button onclick="appendCalc('5')">5</button>
+          <button onclick="appendCalc('6')">6</button>
+          <button onclick="appendCalc('*')">×</button>
+          <button onclick="appendCalc('1')">1</button>
+          <button onclick="appendCalc('2')">2</button>
+          <button onclick="appendCalc('3')">3</button>
+          <button onclick="appendCalc('-')">−</button>
+          <button onclick="appendCalc('0')">0</button>
+          <button onclick="appendCalc('.')">.</button>
+          <button onclick="appendCalc('+')">+</button>
+          <button onclick="clearCalc()">⌫</button>
+          <button onclick="fullResetCalc()">AC</button>
+          <button onclick="calculate()">=</button>
+          <button onclick="addCalcToPrice()">Add to Sales</button>
+        </div>
+        <div id="calcResult" class="calc-result"></div>
+      </div>
+    </div>
+
+    <form id="salesForm">
+      <input type="text" id="product" placeholder="Product Name" required>
+      <input type="number" id="quantity" placeholder="Quantity" required>
+      <input type="number" id="price" placeholder="Price" required>
+      <button type="submit" id="submitBtn">Add</button>
+    </form>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Quantity</th>
+          <th>Price</th>
+          <th>Total</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="salesTableBody"></tbody>
+    </table>
+    <h3 id="totalRevenue">Total Revenue: ₱0.00</h3>
+  </div>
+
+  <footer>Made by John Mark Valdez</footer>
+
+  <script>
+    let accounts = JSON.parse(localStorage.getItem("accounts")) || [{username: "admin", password: "1234"}];
+
+    const loginForm = document.getElementById('loginForm');
+    const loginError = document.getElementById('loginError');
+    const loginSection = document.getElementById('loginSection');
+    const trackerSection = document.getElementById('trackerSection');
+    const createAccountBtn = document.getElementById('createAccountBtn');
+    const createAccountSection = document.getElementById('createAccountSection');
+    const createAccountForm = document.getElementById('createAccountForm');
+    const newUsernameInput = document.getElementById('newUsername');
+    const newPasswordInput = document.getElementById('newPassword');
+    const accountError = document.getElementById('accountError');
+
+    loginForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const user = document.getElementById('username').value;
+      const pass = document.getElementById('password').value;
+
+      const found = accounts.find(acc => acc.username === user && acc.password === pass);
+
+      if (found) {
+        loginSection.classList.add('hidden');
+        trackerSection.classList.remove('hidden');
+      } else {
+        loginError.textContent = 'Invalid username or password.';
+      }
+    });
+
+    createAccountBtn.addEventListener('click', function() {
+      loginSection.classList.add('hidden');
+      createAccountSection.classList.remove('hidden');
+    });
+
+    createAccountForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const newUser = newUsernameInput.value.trim();
+      const newPass = newPasswordInput.value.trim();
+
+      if (newUser && newPass) {
+        accounts.push({username: newUser, password: newPass});
+        localStorage.setItem("accounts", JSON.stringify(accounts));
+        alert('Account Created Successfully!');
+        createAccountSection.classList.add('hidden');
+        loginSection.classList.remove('hidden');
+      } else {
+        accountError.textContent = 'Both fields are required.';
+      }
+    });
+
+    function logout() {
+      trackerSection.classList.add('hidden');
+      loginSection.classList.remove('hidden');
+    }
+
+    const salesForm = document.getElementById('salesForm');
+    const productInput = document.getElementById('product');
+    const quantityInput = document.getElementById('quantity');
+    const priceInput = document.getElementById('price');
+    const salesTableBody = document.getElementById('salesTableBody');
+    const totalRevenueDisplay = document.getElementById('totalRevenue');
+    const submitBtn = document.getElementById('submitBtn');
+
+    let entries = [];
+    let editIndex = null;
+
+    salesForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const product = productInput.value.trim();
+      const quantity = parseInt(quantityInput.value);
+      const price = parseFloat(priceInput.value);
+
+      if (!product || quantity <= 0 || price <= 0) return;
+
+      const existingIndex = entries.findIndex(item => item.product.toLowerCase() === product.toLowerCase());
+
+      if (editIndex !== null) {
+        entries[editIndex] = { product, quantity, price };
+        editIndex = null;
+        submitBtn.textContent = 'Add';
+      } else if (existingIndex > -1) {
+        entries[existingIndex].quantity += quantity;
+      } else {
+        entries.push({ product, quantity, price });
+      }
+
+      renderTable();
+      salesForm.reset();
+    });
+
+    function renderTable() {
+      salesTableBody.innerHTML = '';
+      let totalRevenue = 0;
+
+      entries.forEach((entry, index) => {
+        const total = entry.quantity * entry.price;
+        totalRevenue += total;
+
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${entry.product}</td>
+          <td>${entry.quantity}</td>
+          <td>₱${entry.price.toFixed(2)}</td>
+          <td>₱${total.toFixed(2)}</td>
+          <td>
+            <button class="action-btn update-btn" onclick="editEntry(${index})">Update</button>
+            <button class="action-btn delete-btn" onclick="deleteEntry(${index})">Delete</button>
+          </td>
+        `;
+        salesTableBody.appendChild(row);
+      });
+
+      totalRevenueDisplay.textContent = `Total Revenue: ₱${totalRevenue.toFixed(2)}`;
+    }
+
+    function editEntry(index) {
+      const entry = entries[index];
+      productInput.value = entry.product;
+      quantityInput.value = entry.quantity;
+      priceInput.value = entry.price;
+      editIndex = index;
+      submitBtn.textContent = 'Update';
+    }
+
+    function deleteEntry(index) {
+      if (confirm("Are you sure you want to delete this entry?")) {
+        entries.splice(index, 1);
+        renderTable();
+      }
+    }
+
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark');
+    }
+
+    // Calculator logic
+    let calcExpression = "";
+    let calcEntryCount = 1;
+
+    function appendCalc(value) {
+      calcExpression += value;
+      document.getElementById('calcInput').value = calcExpression;
+      autoCalculate();
+    }
+
+    function autoCalculate() {
+      try {
+        const result = eval(calcExpression);
+        if (!isNaN(result)) {
+          document.getElementById('calcResult').textContent = `= ₱${result.toFixed(2)}`;
+        } else {
+          document.getElementById('calcResult').textContent = '';
+        }
+      } catch {
+        document.getElementById('calcResult').textContent = '';
+      }
+    }
+
+    function clearCalc() {
+      calcExpression = calcExpression.slice(0, -1);
+      document.getElementById('calcInput').value = calcExpression;
+      autoCalculate();
+    }
+
+    function fullResetCalc() {
+      calcExpression = "";
+      document.getElementById('calcInput').value = "";
+      document.getElementById('calcResult').textContent = "";
+    }
+
+    function calculate() {
+      try {
+        const result = eval(calcExpression);
+        document.getElementById('calcResult').textContent = `= ₱${result.toFixed(2)}`;
+      } catch {
+        document.getElementById('calcResult').textContent = 'Invalid Expression';
+      }
+    }
+
+    function addCalcToPrice() {
+      try {
+        const result = eval(calcExpression);
+        if (!isNaN(result)) {
+          const product = `Calculator Entry #${calcEntryCount++}`;
+          const quantity = 1;
+          const price = parseFloat(result.toFixed(2));
+
+          entries.push({ product, quantity, price });
+          renderTable();
+          fullResetCalc();
+        }
+      } catch {
+        alert("Invalid expression. Cannot add to Price.");
+      }
+    }
+  </script>
+</body>
+</html>
